@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The initial order n=3 is included and there is no upper bound on n. Repeated vectors and linearly dependent tuples are permitted by the stated domain.",
+      "clause": "order-and-domain",
+      "conclusion": "The classification applies to each admissible ordered tuple throughout this full domain, yielding the equality criterion at that tuple and order.",
+      "definitions": "Fin n implements indices 0 through n−1 and Fin 2 → ℂ implements a column vector in complex dimension two. The zero-based shift of the paper’s one-based tuple preserves order.",
+      "dependencies": "The domain uses Mathlib natural numbers, finite indices, complex numbers and matrix operations. It depends on the paper’s Section 2 and Theorem 5.4 conventions.",
+      "hypotheses": "Theorem 5.4 specifies 3 ≤ n ∈ ℕ and the p. 26 question specifies ℂ². The displayed implication also requires the wave-function normalization from §2.",
+      "nonvacuity": "For every n≥3 the constant tuple with each vector (1,0) is a well-defined unit tuple. Thus the hypotheses describe a nonempty domain at every allowed order.",
+      "quantifiers": "Every natural number n satisfying 3 ≤ n is quantified before every tuple Ψ. The finite index set Fin n contains precisely the n ordered positions.",
+      "scope_and_credit": "Zhang and Xie pose the problem for qubit tuples in the order range of Theorem 5.4 on pp. 24–26. TrureTuring’s claim quantifies the same entire domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero vector is excluded by the equation equaling one. A repeated or collinear unit vector satisfies the equation and remains covered by the theorem.",
+      "clause": "unit-normalization",
+      "conclusion": "Each admissible unit vector determines the pure-state projector used in the invariant, and the classification concerns the complete collection of these unit tuples.",
+      "definitions": "The star on a complex-valued vector conjugates its components. The matrix dot product then equals the Hermitian squared norm ψ_j†ψ_j.",
+      "dependencies": "Mathlib supplies complex conjugation and the matrix dot product. No additional physical assumption or dimension-dependent independence requirement is imposed.",
+      "hypotheses": "The unit-vector convention is stated at the opening of Section 2 and applies to all wave functions in the p. 26 question. The Lean assumption has exactly this content.",
+      "nonvacuity": "The vector (1,0) has Hermitian squared norm one independently of n. The boundary family in Eq. (5.5) also consists of unit vectors.",
+      "quantifiers": "The normalization is universally quantified over every index j of Fin n, before the biconditional and its existential witnesses.",
+      "scope_and_credit": "Section 2 of the survey defines wave functions as unit vectors and their rank-one projectors as pure states. The upstream claim repeats the same normalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Reindexing from one to zero retains the cyclic order. The product permits coincident vectors and zero adjacent overlaps. The target restricts the order to n≥3.",
+      "clause": "ordered-trace",
+      "conclusion": "The resulting complex number is the nth-order Bargmann invariant of Definition 3.1 and Eq. (3.3), with the ordered product convention preserved.",
+      "definitions": "Matrix.vecMulVec ψ (star ψ) has entry ψ_a times the conjugate of ψ_b, the rank-one operator ψψ†. List.prod is ordered matrix multiplication and trace is the complex matrix trace.",
+      "dependencies": "The definition relies on Mathlib matrix outer products, entrywise complex conjugation, list multiplication and matrix trace. Its text matches the upstream bargmann definition.",
+      "hypotheses": "The invariant is defined on arbitrary tuples and the target restricts its evaluation in the theorem to normalized wave functions of complex dimension two.",
+      "nonvacuity": "Every normalized tuple yields a finite product of square matrices and a complex trace. The constant unit tuple has projector product equal to that projector.",
+      "quantifiers": "The invariant accepts any tuple of n indexed vectors. List.ofFn traverses all the indices of Fin n in their natural increasing order.",
+      "scope_and_credit": "Definition 3.1 and Eq. (3.1) provide the ordered trace, and Eq. (3.3) gives its pure-state specialization. The survey uses rank-one projectors as defined in Section 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=3 both angles lie strictly between zero and π/2. For every larger finite order this property persists, so division and natural subtraction have their ordinary meanings.",
+      "clause": "sharp-positive-value",
+      "conclusion": "The main equality uses the positive upper endpoint τ_n for the signed imaginary part. Corollary 5.5 gives the interval of possible imaginary parts with that endpoint.",
+      "definitions": "For n≥3 the numerator is cos(π/n) to the power n and the denominator is cos(π/[2(n−1)]) to the power n−1, exactly the cosine times secant powers of Eq. (5.7).",
+      "dependencies": "Mathlib supplies real cosine, π and natural powers. The formula is taken from Corollary 5.5, Eq. (5.7), and its body is identical to the pinned upstream tau.",
+      "hypotheses": "The natural order constraint n≥3 ensures real denominators n and 2(n−1) are positive. The cosine in the denominator is positive since its angle lies between zero and π/2.",
+      "nonvacuity": "Proposition 5.3 realizes the boundary with qubit pure states and Corollary 5.5 identifies its maximal imaginary coordinate. Consequently equality is attained in this domain.",
+      "quantifiers": "The value τ_n is a function of the arbitrary natural order n quantified by the main target. Both powers are natural exponents.",
+      "scope_and_credit": "The maximum value is a known result presented by Zhang and Xie in Corollary 5.5, cited there to [14, 29]. The open problem on p. 26 asks for all tuples attaining it.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=3 the tangent denominator is nonzero and the parameter is strictly inside its allowed interval. The j=0 entry has phase one and j=n−1 is the last point of the regular polygon.",
+      "clause": "orbit-representative",
+      "conclusion": "This explicit ordered family supplies the representative whose common unitary orbit and independent phases describe all equality tuples in the upstream classification.",
+      "definitions": "The first coordinate is sqrt(1−t_n), the second is sqrt(t_n) multiplied by exp(2πij/n), with t_n fixed by the displayed tangent ratio. Eq. (5.5) uses sin γ in the first coordinate and cos γ in the second, so its parameter sin² γ corresponds to 1−t_n.",
+      "dependencies": "Mathlib real tangent, real square root and complex exponential implement the vector coordinates. The exact proposed representative is in the pinned declaration maximizer, lines 43–45.",
+      "hypotheses": "For 3≤n one has 0<π/[2(n−1)]<π/n≤π/3. The tangent quotient therefore lies strictly between zero and one, yielding 0<t_n<1/2 and real nonnegative square roots.",
+      "nonvacuity": "The representative has squared norm (1−t_n)+t_n=1 because the complex exponential has unit modulus. The paper supplies a realizing boundary family, and the fixed theorem supplies the exact representative at the maximum.",
+      "quantifiers": "The representative is determined entirely by n and the individual index j. Every index of Fin n uses the same real parameter t and the corresponding root-of-unity phase.",
+      "scope_and_credit": "Proposition 5.3 and Eq. (5.5) credit the boundary family to Oszmaniec–Brod–Galvão. The explicit equality-orbit answer with this parameter and its completeness are credited to TrureTuring’s result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equivalence includes n=3, all indices including j=0 and j=n−1, and any allowed input with repeated or dependent vectors. Complex conjugation reverses the sign of the invariant’s imaginary part, while the equality uses the positive endpoint.",
+      "clause": "complete-orbit-equivalence",
+      "conclusion": "The forward implication classifies every maximizing tuple by one common unitary and independent phases of the explicit representative. The reverse implication asserts attainment for every tuple of that form, giving the exact set asked for.",
+      "definitions": "Complex.im selects the signed imaginary coordinate. Matrix.unitaryGroup (Fin 2) ℂ represents 2×2 unitaries, ‖η j‖=1 expresses unit modulus, U *ᵥ v_j is matrix-vector multiplication and scalar action multiplies the vector by η_j.",
+      "dependencies": "The target combines its three preceding Mathlib-only definitions and the unitary group. The pinned theorem result : claim proves the two implications at lines 951–954, and the solution unfolds the matching definitions before applying it.",
+      "hypotheses": "Both implications are under the same order and normalization hypotheses. No Gram circulant hypothesis, equal-overlap hypothesis, distinctness condition or full-rank hypothesis is added.",
+      "nonvacuity": "The orbit is populated by the representative with identity U and constant phase one. Equation (5.5) provides a boundary family and the fixed theorem result proves its specified representative attains τ_n and exhausts all maximizers.",
+      "quantifiers": "For every n≥3 and every normalized tuple Ψ the target asserts a biconditional. On its right a single U exists for the whole tuple, followed by a phase function η, and both pointwise conditions range over all j.",
+      "scope_and_credit": "The first unnumbered p. 26 question is the equality classification. Its adjacent question about the operational meaning of B_(n+1) minus B_n is an independent problem. The proposed answer is from the fixed TrureTuring resolution and the source remains an open-question registration.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "544dc9b919724be289bc1f38e56ee701356258741c1d626c170bce687ea174e7",
+  "repository": "lean4human/L4H-20261210-042840-F528-QubitImaginaryBargmannMaximizers",
+  "reviewer_operation": "site-review-EEDoorAFYpQ6njSJFaq9z2CrEw8FuyjO-5xB7vs5jno",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The source’s first question on p. 26 asks for every ordered qubit tuple whose imaginary Bargmann invariant reaches τ_n, with the order range 3≤n from Theorem 5.4, the unit wave functions and pure projectors from §2, the ordered trace from Definition 3.1 and Eq. (3.3), and the exact upper bound from Eq. (5.7). The frozen README provides the explicit representative and complete unitary/phase equivalence supplied by the pinned TrureTuring solution. The six clauses account for the entire input domain, normalization, invariant, sharp positive value, representative and both implications. The adjacent operational-interpretation question has its own scope. All corresponding Lean fragments occur verbatim in the same frozen target, and both accepted language versions have matching formula content verified against the provided KaTeX 0.19.1 record.",
+  "source_digest": "79c145a956917023adaac45dba30693309988dc183d5fc1da98c3627b2d72f72",
+  "target_id": "proposition"
+}

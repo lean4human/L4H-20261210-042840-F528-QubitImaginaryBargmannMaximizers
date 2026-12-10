@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n\\ge 3$ and let $\\Psi=(\\psi_0,\\ldots,\\psi_{n-1})$ be an ordered tuple of unit vectors in $\\mathbb C^2$.",
+      "id": "order-and-domain",
+      "lean_fragment": "∀ n : ℕ, 3 ≤ n → ∀ Ψ : Fin n → Fin 2 → ℂ, (∀ j, (star (Ψ j) ⬝ᵥ Ψ j = 1)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The vectors $\\psi_0,\\ldots,\\psi_{n-1}$ are unit vectors in $\\mathbb C^2$ with $\\psi_j^\\dagger\\psi_j=1$.",
+      "id": "unit-normalization",
+      "lean_fragment": "(∀ j, (star (Ψ j) ⬝ᵥ Ψ j = 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Put $\\rho_j=\\psi_j\\psi_j^\\dagger$ and define $\\Delta_n(\\Psi)=\\operatorname{Tr}(\\rho_0\\cdots\\rho_{n-1})$, with the product taken in the displayed order.",
+      "id": "ordered-trace",
+      "lean_fragment": "((List.ofFn fun j => (fun ψ : Fin 2 → ℂ => Matrix.vecMulVec ψ (star ψ)) (Ψ j)).prod).trace",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\tau_n=\\frac{\\cos^n(\\pi/n)}{\\cos^{n-1}\\!\\bigl(\\pi/[2(n-1)]\\bigr)}",
+      "id": "sharp-positive-value",
+      "lean_fragment": "Real.cos (Real.pi / n) ^ n / Real.cos (Real.pi / (2 * (n - 1 : ℝ))) ^ (n - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "t_n=\\frac{1-\\tan\\!\\bigl(\\pi/[2(n-1)]\\bigr)/\\tan(\\pi/n)}{2},\\qquad\nv_j=\\begin{pmatrix}\\sqrt{1-t_n}\\\\ \\sqrt{t_n}\\,e^{2\\pi i j/n}\\end{pmatrix}.",
+      "id": "orbit-representative",
+      "lean_fragment": "let t : ℝ := (1 - Real.tan (Real.pi / (2 * (n - 1 : ℝ))) / Real.tan (Real.pi / n)) / 2\n  ![(Real.sqrt (1 - t) : ℂ), (Real.sqrt t : ℂ) * Complex.exp (2 * Real.pi * Complex.I * j / n)]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Determine all tuples with $\\operatorname{Im}\\Delta_n(\\Psi)=\\tau_n$. Prove that this equality holds if and only if there are a single $2\\times 2$ unitary matrix $U$ and phases $\\eta_0,\\ldots,\\eta_{n-1}\\in\\mathbb C$ with $|\\eta_j|=1$ such that $\\psi_j=\\eta_j Uv_j$ for every $0\\le j<n$.",
+      "id": "complete-orbit-equivalence",
+      "lean_fragment": "((BargmannImaginaryMaximizersTarget.invariant Ψ).im = BargmannImaginaryMaximizersTarget.tau n ↔\n      ∃ U ∈ Matrix.unitaryGroup (Fin 2) ℂ, ∃ η : Fin n → ℂ, (∀ j, ‖η j‖ = 1) ∧\n        ∀ j, Ψ j = η j • (U *ᵥ BargmannImaginaryMaximizersTarget.representative n j))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0776a59c0218e01c57ef745192c0841545fdf2db",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition states the complete equality classification as an equivalence, uniformly for every order at least three, with one common unitary, independent unit-modulus phases and an explicit latitude-polygon representative.",
+      "credit": "Lin Zhang and Bing Xie pose the classification in arXiv:2601.01858v2, §5, p. 26. Definition 3.1 describes the invariant, Proposition 5.3 cites the boundary family, and Corollary 5.5 records the sharp value. The pinned TrureTuring theorem result gives the full classification.",
+      "motivation": "Corollary 5.5 identifies the sharp imaginary coordinate of the Bargmann range. The question on p. 26 asks for every ordered qubit tuple that attains this coordinate, so it concerns the structure of equality cases.",
+      "statement": "Let $n\\ge 3$ and let $\\Psi=(\\psi_0,\\ldots,\\psi_{n-1})$ be an ordered tuple of unit vectors in $\\mathbb C^2$. Put $\\rho_j=\\psi_j\\psi_j^\\dagger$ and define $\\Delta_n(\\Psi)=\\operatorname{Tr}(\\rho_0\\cdots\\rho_{n-1})$, with the product taken in the displayed order. Set\n\n$$\n\\tau_n=\\frac{\\cos^n(\\pi/n)}{\\cos^{n-1}\\!\\bigl(\\pi/[2(n-1)]\\bigr)},\\qquad\nt_n=\\frac{1-\\tan\\!\\bigl(\\pi/[2(n-1)]\\bigr)/\\tan(\\pi/n)}{2},\\qquad\nv_j=\\begin{pmatrix}\\sqrt{1-t_n}\\\\ \\sqrt{t_n}\\,e^{2\\pi i j/n}\\end{pmatrix}.\n$$\n\nDetermine all tuples with $\\operatorname{Im}\\Delta_n(\\Psi)=\\tau_n$. Prove that this equality holds if and only if there are a single $2\\times 2$ unitary matrix $U$ and phases $\\eta_0,\\ldots,\\eta_{n-1}\\in\\mathbb C$ with $|\\eta_j|=1$ such that $\\psi_j=\\eta_j Uv_j$ for every $0\\le j<n$.",
+      "title": "Qubit maximizers of the imaginary part of Bargmann invariants"
+    },
+    "zh": {
+      "contribution": "Lean 命题对每个自然数阶 n≥3 给出完整的充要条件，使用一个共同酉矩阵、逐向量的单位模相位以及显式的纬圈正多边形代表，涵盖全部取等元组。",
+      "credit": "Lin Zhang 与 Bing Xie 在 arXiv:2601.01858v2 第 5 节第 26 页第一问提出取等分类。定义 3.1、命题 5.3 和推论 5.5 分别给出不变量、边界态族及最优上界，固定 TrureTuring 声明 result 给出完整分类。",
+      "motivation": "推论 5.5 已给出 Bargmann 不变量虚部的最优上界。论文第 26 页第一问要求刻画达到该上界的全部有序量子比特元组，从而确定取等情形的完整结构。",
+      "statement": "设 $n\\ge 3$，$\\Psi=(\\psi_0,\\ldots,\\psi_{n-1})$ 是 $\\mathbb C^2$ 中单位向量的有序元组。记 $\\rho_j=\\psi_j\\psi_j^\\dagger$，定义 $\\Delta_n(\\Psi)=\\operatorname{Tr}(\\rho_0\\cdots\\rho_{n-1})$，其中矩阵乘积按所示顺序取。令\n\n$$\n\\tau_n=\\frac{\\cos^n(\\pi/n)}{\\cos^{n-1}\\!\\bigl(\\pi/[2(n-1)]\\bigr)},\\qquad\nt_n=\\frac{1-\\tan\\!\\bigl(\\pi/[2(n-1)]\\bigr)/\\tan(\\pi/n)}{2},\\qquad\nv_j=\\begin{pmatrix}\\sqrt{1-t_n}\\\\ \\sqrt{t_n}\\,e^{2\\pi i j/n}\\end{pmatrix}.\n$$\n\n刻画满足 $\\operatorname{Im}\\Delta_n(\\Psi)=\\tau_n$ 的所有元组。证明该等式成立，当且仅当存在一个共同的 $2\\times 2$ 酉矩阵 $U$ 和复相位 $\\eta_0,\\ldots,\\eta_{n-1}\\in\\mathbb C$，使得对每个 $0\\le j<n$ 都有 $|\\eta_j|=1$ 且 $\\psi_j=\\eta_j Uv_j$。",
+      "title": "使 Bargmann 不变量虚部最大的量子比特元组"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-042840-F528-QubitImaginaryBargmannMaximizers",
+  "review_scope": {
+    "boundary_cases": "The case n=3 and every index in Fin n are included. The angles in the formulas are strictly between zero and π/2, so their relevant cosine and tangent denominators are nonzero and the square roots are of nonnegative reals. Repeated vectors and dependent tuples remain within scope.",
+    "correspondence": {
+      "conclusion": "The equality of the signed imaginary part to τ_n is equivalent to the existence of a common two-dimensional unitary and a unit-modulus phase for each index, with every input vector equal to its transformed representative.",
+      "correspondence": "Each excerpt is a verbatim substring of the frozen README mathematical manuscript and each Lean fragment is a verbatim substring of the frozen Target.lean. The paper’s one-based indexing is shifted to zero, maintaining order and sign. The representative and biconditional explicitly encode the registered proposed solution.",
+      "definitions": "The invariant is the trace of the ordered product of rank-one projectors, τ_n is the quoted cosine/secant value, and the representative is the explicit two-coordinate root-of-unity family of the pinned solution.",
+      "hypotheses": "The only inputs are a natural n≥3 and a tuple of n unit vectors in ℂ², as specified by the mathematical source context. There is no additional hypothesis on circulant Gram matrices or phases.",
+      "reviewer": "site-review-EEDoorAFYpQ6njSJFaq9z2CrEw8FuyjO-5xB7vs5jno",
+      "scope": "The target covers the entire first p. 26 question for qubits and every order n≥3. The source’s consecutive-range operational question and other independent questions in the survey have their own coordinates.",
+      "source_statement": "The first question after Corollary 5.5 in §5, p. 26 asks for the complete set of n-tuples in ℂ² with imaginary trace equal to τ_n. Section 2, Definition 3.1, Theorem 5.4, Proposition 5.3 and Eq. (5.7) supply its conventions."
+    },
+    "dependencies": "The frozen target imports Mathlib only. The candidate proof imports Target and the fixed TrureTuring module at 60e05b8f00446405fcf3d4251896a4c004852ef7, whose public definitions and claim match and whose result proves the biconditional. Elaboration and proof CI are pending at the server.",
+    "domains": "n ranges over natural numbers at least three, the vector inputs range over Fin n → Fin 2 → ℂ with a pointwise Hermitian norm constraint, the scalar bound and parameter are real, and U belongs to the full complex 2×2 unitary group.",
+    "nonvacuity": "The input hypotheses are satisfiable for every n≥3 by a constant unit tuple. The explicit representative is a unit tuple with t_n strictly between zero and one half, and the fixed upstream equivalence confirms equality at that representative with identity and trivial phases.",
+    "preparer": "site-publication-0776a59c0218e01c57ef745192c0841545fdf2db",
+    "reviewer": "site-review-EEDoorAFYpQ6njSJFaq9z2CrEw8FuyjO-5xB7vs5jno",
+    "source_sha256": "79c145a956917023adaac45dba30693309988dc183d5fc1da98c3627b2d72f72",
+    "target_digest": "bd18157a9279e9dc8204cfbb18539c4f5e24035ec400572b9b50ee8ed2dd1b16"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Lin Zhang",
+      "Bing Xie"
+    ],
+    "locator": "§5, p. 26, first paragraph after the proof of Corollary 5.5, beginning “The quantity τₙ predicts the upper bound”, first question.",
+    "path": "README.md",
+    "prior_credit": "Zhang and Xie pose the equality classification on p. 26. The survey presents the qubit boundary family in Proposition 5.3 and Eq. (5.5) and gives the sharp bound in Corollary 5.5 and Eq. (5.7). TrureTuring proves the full qubit equality classification in D5.S3.Quantum.Information.BargmannImaginaryMaximizers.result at 60e05b8f00446405fcf3d4251896a4c004852ef7.",
+    "revision": "0776a59c0218e01c57ef745192c0841545fdf2db",
+    "sha256": "79c145a956917023adaac45dba30693309988dc183d5fc1da98c3627b2d72f72"
+  },
+  "source_digest": "79c145a956917023adaac45dba30693309988dc183d5fc1da98c3627b2d72f72",
+  "sources": {
+    "README.md": {
+      "sha256": "79c145a956917023adaac45dba30693309988dc183d5fc1da98c3627b2d72f72"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\n\n/-- Ordered trace of the pure-state projectors, as in Definition 3.1. -/\nnoncomputable def BargmannImaginaryMaximizersTarget.invariant {n : ℕ} (Ψ : Fin n → Fin 2 → ℂ) : ℂ :=\n  ((List.ofFn fun j => (fun ψ : Fin 2 → ℂ => Matrix.vecMulVec ψ (star ψ)) (Ψ j)).prod).trace\n\n/-- The sharp upper bound on the imaginary part, from Corollary 5.5 and Eq. (5.7). -/\nnoncomputable def BargmannImaginaryMaximizersTarget.tau (n : ℕ) : ℝ :=\n  Real.cos (Real.pi / n) ^ n / Real.cos (Real.pi / (2 * (n - 1 : ℝ))) ^ (n - 1)\n\n/-- The representative of the maximizing orbit, indexed from zero. -/\nnoncomputable def BargmannImaginaryMaximizersTarget.representative (n : ℕ) (j : Fin n) : Fin 2 → ℂ :=\n  let t : ℝ := (1 - Real.tan (Real.pi / (2 * (n - 1 : ℝ))) / Real.tan (Real.pi / n)) / 2\n  ![(Real.sqrt (1 - t) : ℂ), (Real.sqrt t : ℂ) * Complex.exp (2 * Real.pi * Complex.I * j / n)]\n\n/-- The complete classification asked for on p. 26 of arXiv:2601.01858v2. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 3 ≤ n → ∀ Ψ : Fin n → Fin 2 → ℂ, (∀ j, (star (Ψ j) ⬝ᵥ Ψ j = 1)) →\n    ((BargmannImaginaryMaximizersTarget.invariant Ψ).im = BargmannImaginaryMaximizersTarget.tau n ↔\n      ∃ U ∈ Matrix.unitaryGroup (Fin 2) ℂ, ∃ η : Fin n → ℂ, (∀ j, ‖η j‖ = 1) ∧\n        ∀ j, Ψ j = η j • (U *ᵥ BargmannImaginaryMaximizersTarget.representative n j))\n",
+    "state": "preparing",
+    "target_digest": "bd18157a9279e9dc8204cfbb18539c4f5e24035ec400572b9b50ee8ed2dd1b16"
+  },
+  "target_id": "proposition"
+}
