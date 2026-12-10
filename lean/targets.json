@@ -24,6 +24,30 @@
           "value": "这一分类刻画了达到已知最优上界的每一个元组。对每个阶数，在共同酉变换和逐向量相位变化意义下，所有取等元组由同一个代表给出。"
         }
       },
+      "review": {
+        "boundary_cases": "The case n=3 and every index in Fin n are included. The angles in the formulas are strictly between zero and π/2, so their relevant cosine and tangent denominators are nonzero and the square roots are of nonnegative reals. Repeated vectors and dependent tuples remain within scope.",
+        "correspondence": {
+          "conclusion": "The equality of the signed imaginary part to τ_n is equivalent to the existence of a common two-dimensional unitary and a unit-modulus phase for each index, with every input vector equal to its transformed representative.",
+          "correspondence": "Each excerpt is a verbatim substring of the frozen README mathematical manuscript and each Lean fragment is a verbatim substring of the frozen Target.lean. The paper’s one-based indexing is shifted to zero, maintaining order and sign. The representative and biconditional explicitly encode the registered proposed solution.",
+          "definitions": "The invariant is the trace of the ordered product of rank-one projectors, τ_n is the quoted cosine/secant value, and the representative is the explicit two-coordinate root-of-unity family of the pinned solution.",
+          "hypotheses": "The only inputs are a natural n≥3 and a tuple of n unit vectors in ℂ², as specified by the mathematical source context. There is no additional hypothesis on circulant Gram matrices or phases.",
+          "reviewer": "site-review-EEDoorAFYpQ6njSJFaq9z2CrEw8FuyjO-5xB7vs5jno",
+          "scope": "The target covers the entire first p. 26 question for qubits and every order n≥3. The source’s consecutive-range operational question and other independent questions in the survey have their own coordinates.",
+          "source_statement": "The first question after Corollary 5.5 in §5, p. 26 asks for the complete set of n-tuples in ℂ² with imaginary trace equal to τ_n. Section 2, Definition 3.1, Theorem 5.4, Proposition 5.3 and Eq. (5.7) supply its conventions."
+        },
+        "dependencies": "The frozen target imports Mathlib only. The candidate proof imports Target and the fixed TrureTuring module at 60e05b8f00446405fcf3d4251896a4c004852ef7, whose public definitions and claim match and whose result proves the biconditional. Elaboration and proof CI are pending at the server.",
+        "domains": "n ranges over natural numbers at least three, the vector inputs range over Fin n → Fin 2 → ℂ with a pointwise Hermitian norm constraint, the scalar bound and parameter are real, and U belongs to the full complex 2×2 unitary group.",
+        "evidence": {
+          "audit_sha256": "8379bdf76f4bbf9d2ea67b2129412810b55b5fecb03c4045c30f3ef056c3baa3",
+          "owner_pull_request": 1,
+          "proposal_sha256": "544dc9b919724be289bc1f38e56ee701356258741c1d626c170bce687ea174e7"
+        },
+        "nonvacuity": "The input hypotheses are satisfiable for every n≥3 by a constant unit tuple. The explicit representative is a unit tuple with t_n strictly between zero and one half, and the fixed upstream equivalence confirms equality at that representative with identity and trivial phases.",
+        "preparer": "site-publication-0776a59c0218e01c57ef745192c0841545fdf2db",
+        "reviewer": "site-review-EEDoorAFYpQ6njSJFaq9z2CrEw8FuyjO-5xB7vs5jno",
+        "source_sha256": "79c145a956917023adaac45dba30693309988dc183d5fc1da98c3627b2d72f72",
+        "target_digest": "bd18157a9279e9dc8204cfbb18539c4f5e24035ec400572b9b50ee8ed2dd1b16"
+      },
       "source": {
         "authors": [
           "Lin Zhang",
@@ -35,7 +59,7 @@
         "revision": "0776a59c0218e01c57ef745192c0841545fdf2db",
         "sha256": "79c145a956917023adaac45dba30693309988dc183d5fc1da98c3627b2d72f72"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "bd18157a9279e9dc8204cfbb18539c4f5e24035ec400572b9b50ee8ed2dd1b16"
     }
   }
